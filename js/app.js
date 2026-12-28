@@ -1,7 +1,7 @@
 import {
   PLATE_SIZES, DEFAULT_SETTINGS, EXERCISES, TESTS, TEST_LABEL, DELOAD_EVERY,
   testExercise, getDays, platesFor, loadsFor, neighbour, estimateMax, nextTest,
-  prescribe, progress, warmups,
+  prescribe, progress, warmups, minutes,
 } from './program.js';
 import { guide, SKULL } from './guide.js';
 
@@ -211,6 +211,7 @@ function baselineScreen() {
   const left = TESTS.filter((t) => !state.maxes[t]);
   return `<h1>Find your baseline</h1>
     <p>Four lifts, starting with the empty bar. If the bar alone is too heavy for 5 reps, tap <strong>Got fewer</strong>. Your plan will use lighter lifts to build up to it. You do sets of 5 and say how each one felt; the app picks the next weight and stops before you hit a true max.</p>
+    <p>Allow 10 to 15 minutes for each lift. Each one is saved, so you can split them over two days.</p>
     <p class="note small">Set the safety stops before every lift. Stop if you feel sharp pain, chest pain or dizziness. If you are pregnant or have an injury or heart condition, check with a doctor first.</p>
     <ul class="list">${TESTS.map((t) => {
       const ex = EXERCISES[testExercise(t, state.settings)];
@@ -256,7 +257,7 @@ function testScreen() {
 function todayScreen() {
   const day = chosenDay ?? state.next;
   const plan = prescribe(day, state);
-  return `<p class="soft">Week ${state.week}${plan.deload ? ', lighter week' : ''}</p>
+  return `<p class="soft">Week ${state.week}${plan.deload ? ', lighter week' : ''}. About ${Math.round(minutes(plan.items, state.settings) / 5) * 5} minutes</p>
     <h1>${plan.name}</h1>
     <div class="days" role="group" aria-label="Choose a workout">${getDays(state.settings).map((d, i) =>
       `<button id="day-${i}" data-act="day" data-v="${i}" aria-pressed="${i === day}" aria-label="Day ${i + 1}: ${d.name}">Day ${i + 1}</button>`).join('')}</div>

@@ -15,6 +15,10 @@ No build step and no server. Workouts are saved in your browser, so download a b
 
 Exercises, days and starting ratios are at the top of `js/program.js`. The exercise pictures and setup steps are in `js/guide.js`. It shares a web address with Smith Coach, so its save key (`iron-bones`) and cache name must stay different.
 
+## Workout length
+
+Every workout is planned to fit in 45 minutes, including the warm-up, rests and setup. `minutes` in `js/program.js` makes the estimate, and a test fails if a change pushes any workout over.
+
 ## Run and test
 
 ```

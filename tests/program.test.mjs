@@ -147,3 +147,15 @@ test('dumbbells join the plan when chosen', () => {
   const ids = idsFor({ settings: { ...settings, dumbbells: '552' }, maxes, lifts: {}, week: 1 }).flat();
   for (const id of ['dbLateral', 'dbPress', 'hammerCurl']) assert.ok(ids.includes(id), id);
 });
+
+test('every workout fits in 45 minutes, and hers take at least 30', () => {
+  for (const strength of [0.4, 0.7, 1, 2.5]) for (const days of [2, 3]) for (const bench of ['adjustable', 'flat', 'none']) for (const cables of ['plates', 'stack', 'none']) for (const dumbbells of ['none', '552', '1090']) {
+    const mine = Object.fromEntries(Object.entries(maxes).map(([k, v]) => [k, v * strength]));
+    const st = { settings: { ...settings, days, bench, cables, dumbbells }, maxes: mine, lifts: {}, week: 1 };
+    for (let d = 0; d < days; d++) {
+      const time = P.minutes(P.prescribe(d, st).items, st.settings);
+      assert.ok(time <= 45, `day ${d} takes ${time}`);
+      if (bench === 'adjustable' && cables === 'plates') assert.ok(time >= 30, `day ${d} takes ${time}`);
+    }
+  }
+});
